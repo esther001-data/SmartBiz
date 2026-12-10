@@ -27,6 +27,7 @@ export default function SalesPage({
     try {
       const data = await apiRequest('/sales/')
       setSales(data)
+      onError('')
     } catch (error) {
       onError(error.message)
     } finally {

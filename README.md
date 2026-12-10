@@ -119,8 +119,18 @@ npm.cmd run build
 - The current UI stores JWT tokens in browser local storage. Do not serve it over plain HTTP outside local development.
 - Customer balances are read-only through customer endpoints and are maintained by credit sales.
 - Product images currently accept URLs; upload handling is not part of this phase.
-- M-Pesa is recorded manually; there is no live payment integration. Email/SMS, external deployment, and real demo data are not yet configured.
+- M-Pesa is recorded manually; there is no live payment integration. Email/SMS and external deployment are not configured.
 
-## Presentation workflow (planned)
+## Presentation workflow
 
-Once the remaining modules are implemented, the local demo will cover account/business setup, dashboard, product creation, customer registration, a sale with automatic stock reduction, an expense, and financial reports. Current version can demonstrate registration, business setup, product stock tracking, and customer management.
+After seeding a dedicated demo account, the local demo covers the dashboard, inventory, customer credit, sales, supplier stock purchases, expenses, and date-filtered reports. The command keeps demo records isolated from existing business data.
+
+## Seed a demo workspace
+
+Register a dedicated demo account in the app, then run this command from `backend` (replace `your_demo_username` with that account's username):
+
+```powershell
+.\.venv\Scripts\python.exe manage.py seed_demo_data --username your_demo_username
+```
+
+The command creates a Kijani Fresh Mart business if the account has none, then adds fictional Kenyan demo records (20 products, 12 customers, 4 suppliers, 21 sales, 14 expenses, and 4 purchases across the last week). It refuses to run when the selected business already contains operational records; it never deletes data or changes account credentials. Run it only for a dedicated demo account.

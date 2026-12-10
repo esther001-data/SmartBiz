@@ -1,5 +1,17 @@
+from io import StringIO
+
 from django.contrib.auth.models import User
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import TestCase
 from rest_framework.test import APITestCase
+
+from businesses.models import Business, BusinessMembership
+from customers.models import Customer
+from expenses.models import Expense
+from inventory.models import Product, StockMovement
+from sales.models import Sale
+from suppliers.models import Purchase, Supplier
 
 
 class BusinessIsolationTests(APITestCase):
@@ -45,3 +57,43 @@ class BusinessIsolationTests(APITestCase):
             ).status_code,
             403,
         )
+
+
+class DemoDataCommandTests(TestCase):
+    def test_seed_command_creates_realistic_demo_records_and_refuses_to_repeat(self):
+        user = User.objects.create_user(username="demo-seed-owner")
+        call_command(
+            "seed_demo_data",
+            username=user.username,
+            stdout=StringIO(),
+        )
+        business = Business.objects.get(memberships__user=user)
+
+        self.assertEqual(BusinessMembership.objects.filter(user=user).count(), 1)
+        self.assertEqual(Product.objects.filter(business=business).count(), 20)
+        self.assertEqual(Customer.objects.filter(business=business).count(), 12)
+        self.assertEqual(Supplier.objects.filter(business=business).count(), 4)
+        self.assertEqual(Sale.objects.filter(business=business).count(), 21)
+        self.assertEqual(Expense.objects.filter(business=business).count(), 14)
+        self.assertEqual(Purchase.objects.filter(business=business).count(), 4)
+        self.assertTrue(
+            Customer.objects.filter(
+                business=business, outstanding_balance__gt=0
+            ).exists()
+        )
+        self.assertTrue(
+            StockMovement.objects.filter(
+                business=business, movement_type=StockMovement.PURCHASE
+            ).exists()
+        )
+        self.assertTrue(
+            Product.objects.filter(business=business, quantity=0).exists()
+        )
+
+        with self.assertRaises(CommandError):
+            call_command(
+                "seed_demo_data",
+                username=user.username,
+                stdout=StringIO(),
+            )
+        self.assertEqual(Product.objects.filter(business=business).count(), 20)

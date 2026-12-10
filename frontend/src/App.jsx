@@ -340,7 +340,7 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
     <div className="app-shell">
       <aside className="sidebar">
         <Brand />
-        <div className="business-switcher">
+        <div className="business-switcher" aria-label={`${business.name} workspace`} title={business.name}>
           <div className="business-avatar">{business.name.slice(0, 1).toUpperCase()}</div>
           <div className="business-switcher-copy">
             <span>WORKSPACE</span>
@@ -349,12 +349,15 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
           <ChevronDown size={15} />
         </div>
         <div className="nav-caption">WORKSPACE</div>
-        <nav className="side-nav">
+        <nav className="side-nav" aria-label="Workspace">
           {nav.map(({ name, icon: Icon }) => (
             <button
               className={`side-link ${activePage === name ? 'active' : ''}`}
+              aria-label={name}
+              aria-current={activePage === name ? 'page' : undefined}
+              title={name}
               key={name}
-              onClick={() => { setActivePage(name); setSearch('') }}
+              onClick={() => { setActivePage(name); setSearch(''); setError(''); setNotice('') }}
             >
               <Icon size={18} strokeWidth={1.8} /> <span>{name}</span>
             </button>
@@ -366,7 +369,7 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
             <strong>Need a hand?</strong>
             <span>SmartBiz is ready to grow with your business.</span>
           </div>
-          <button className="side-link logout-link" onClick={onLogout}>
+          <button className="side-link logout-link" aria-label="Sign out" title="Sign out" onClick={onLogout}>
             <LogOut size={18} /> <span>Sign out</span>
           </button>
         </div>
@@ -391,38 +394,38 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
               </p>
             </div>
             {activePage === 'Inventory' && (
-              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-product'))}>
+              <button className="btn btn-primary" aria-label="Add product" onClick={() => window.dispatchEvent(new Event('smartbiz:add-product'))}>
                 <Plus size={17} /> Add product
               </button>
             )}
             {activePage === 'Customers' && (
-              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-customer'))}>
+              <button className="btn btn-primary" aria-label="Add customer" onClick={() => window.dispatchEvent(new Event('smartbiz:add-customer'))}>
                 <Plus size={17} /> Add customer
               </button>
             )}
             {activePage === 'Sales' && (
-              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-sale'))}>
+              <button className="btn btn-primary" aria-label="Create a new sale" onClick={() => window.dispatchEvent(new Event('smartbiz:add-sale'))}>
                 <Plus size={17} /> New sale
               </button>
             )}
             {activePage === 'Expenses' && (
-              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-expense'))}>
+              <button className="btn btn-primary" aria-label="Add expense" onClick={() => window.dispatchEvent(new Event('smartbiz:add-expense'))}>
                 <Plus size={17} /> Add expense
               </button>
             )}
             {activePage === 'Suppliers' && (
               <>
-                <button className="btn btn-outline-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-purchase'))}>
+                <button className="btn btn-outline-primary" aria-label="Record purchase" onClick={() => window.dispatchEvent(new Event('smartbiz:add-purchase'))}>
                   <Plus size={17} /> Record purchase
                 </button>
-                <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-supplier'))}>
+                <button className="btn btn-primary" aria-label="Add supplier" onClick={() => window.dispatchEvent(new Event('smartbiz:add-supplier'))}>
                   <Plus size={17} /> Add supplier
                 </button>
               </>
             )}
           </div>
           {(error || notice) && (
-            <div className={`alert ${error ? 'alert-danger' : 'alert-success'} py-2`} role="status">
+            <div className={`alert ${error ? 'alert-danger' : 'alert-success'} py-2`} role={error ? 'alert' : 'status'}>
               {error || notice}
             </div>
           )}
