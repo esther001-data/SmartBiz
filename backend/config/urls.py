@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
@@ -24,7 +25,7 @@ router.register("suppliers", SupplierViewSet, basename="supplier")
 router.register("purchases", PurchaseViewSet, basename="purchase")
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
     path("api/dashboard/", DashboardView.as_view(), name="dashboard"),
     path("api/reports/", ReportsView.as_view(), name="reports"),
     path("api/auth/register/", RegisterView.as_view(), name="register"),

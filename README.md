@@ -115,7 +115,7 @@ npm.cmd run build
 
 - Passwords use Django's password hashing and password validators. API resources require JWT authentication.
 - Business ownership is enforced through membership-filtered querysets and business assignment on the server; clients cannot choose the business foreign key.
-- Configure a strong secret key and `DJANGO_DEBUG=False` before any non-local use. Restrict `DJANGO_ALLOWED_HOSTS` and `FRONTEND_ORIGIN` to the intended hosts.
+- Configure a strong secret key, `DJANGO_DEBUG=False`, and a private `ADMIN_URL` before any non-local use. The admin path defaults to `admin/` only in debug mode; production startup requires `ADMIN_URL`. Restrict `DJANGO_ALLOWED_HOSTS` and `FRONTEND_ORIGIN` to the intended hosts.
 - The current UI stores JWT tokens in browser local storage. Do not serve it over plain HTTP outside local development.
 - Customer balances are read-only through customer endpoints and are maintained by credit sales.
 - Product images currently accept URLs; upload handling is not part of this phase.

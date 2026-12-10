@@ -14,6 +14,14 @@ if not SECRET_KEY:
     )
 
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
+ADMIN_URL = os.getenv("ADMIN_URL", "").strip().strip("/")
+if ADMIN_URL:
+    ADMIN_URL = f"{ADMIN_URL}/"
+elif DEBUG:
+    ADMIN_URL = "admin/"
+else:
+    raise RuntimeError("ADMIN_URL is required when DJANGO_DEBUG is False.")
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
