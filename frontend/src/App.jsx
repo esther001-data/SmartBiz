@@ -5,6 +5,7 @@ import {
   Building2,
   ChevronDown,
   CircleUserRound,
+  CircleDollarSign,
   LayoutDashboard,
   LogOut,
   PackagePlus,
@@ -14,6 +15,7 @@ import {
   UsersRound,
 } from 'lucide-react'
 import { apiRequest } from './services/api'
+import SalesPage from './components/SalesPage'
 import './App.css'
 
 function messageFrom(error) {
@@ -320,6 +322,7 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
 
   const nav = [
     { name: 'Overview', icon: LayoutDashboard },
+    { name: 'Sales', icon: CircleDollarSign },
     { name: 'Inventory', icon: ShoppingBag },
     { name: 'Customers', icon: UsersRound },
     { name: 'Business profile', icon: Building2 },
@@ -389,6 +392,11 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
                 <Plus size={17} /> Add customer
               </button>
             )}
+            {activePage === 'Sales' && (
+              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-sale'))}>
+                <Plus size={17} /> New sale
+              </button>
+            )}
           </div>
           {(error || notice) && (
             <div className={`alert ${error ? 'alert-danger' : 'alert-success'} py-2`} role="status">
@@ -401,6 +409,16 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
               customers={customers}
               loading={loading}
               onNavigate={setActivePage}
+            />
+          )}
+          {activePage === 'Sales' && (
+            <SalesPage
+              products={products}
+              customers={customers}
+              loadingData={loading}
+              onRefreshData={refreshBusinessData}
+              onFlash={flash}
+              onError={setError}
             />
           )}
           {activePage === 'Inventory' && (

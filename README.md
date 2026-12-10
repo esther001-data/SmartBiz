@@ -11,9 +11,11 @@ Implemented in the current foundation phase:
 - Tenant-scoped products and customers.
 - Product search/category/status filtering and stock-level indicators.
 - Auditable opening-stock and manual-adjustment movements.
-- React UI for authentication, business setup, inventory, customer records, and a live inventory overview.
+- Sales with database transactions, row-locked stock, overselling protection, sale ledger entries, and customer-credit balance updates.
+- Manual cash, M-Pesa, and credit payment recording; there is no Daraja integration.
+- React UI for authentication, business setup, inventory, customers, sales/receipts, and a live inventory overview.
 
-Sales, expenses, suppliers, financial reporting, transaction-driven dashboard charts, demo data, and final UI polish are scheduled for the next implementation phase. M-Pesa is a **manual payment method only** in the MVP; there is no Daraja integration. PDF/Excel export and AI features are deferred.
+Expenses, suppliers, financial reporting, transaction-driven dashboard charts, demo data, and final UI polish are scheduled for the next implementation phase. PDF/Excel export and AI features are deferred.
 
 ## Architecture
 
@@ -22,10 +24,11 @@ Sales, expenses, suppliers, financial reporting, transaction-driven dashboard ch
 - `backend/accounts/`: user registration and profile APIs.
 - `backend/businesses/`: business profiles, membership/owner relationship, and tenant lookup.
 - `backend/inventory/`: products and append-only stock-movement records.
-- `backend/customers/`: customer profiles and balance field reserved for sales/credit workflows.
+- `backend/customers/`: customer profiles and outstanding balances maintained by credit sales.
+- `backend/sales/`: sales, immutable item snapshots, manual payment records, and transactional stock/customer updates.
 - Every business data query is filtered by the authenticated user's membership on the server. A business has a membership join table so the data model can support multiple users per business. The MVP currently limits a user to one business.
 
-Financial and inventory amounts use decimal values. Inventory value is calculated from `buying_price × quantity`. Product stock changes made through the product API create a stock-movement record; sale stock reduction will be implemented in the sales phase using database transactions and row locking.
+Financial and inventory amounts use decimal values. Inventory value is calculated from `buying_price × quantity`. Product stock changes made through the product API create a stock-movement record. Sales lock product and customer rows inside an atomic transaction before updating stock or customer credit, so concurrent requests cannot oversell and a failed sale leaves no partial changes.
 
 ## Requirements
 
@@ -114,9 +117,9 @@ npm.cmd run build
 - Business ownership is enforced through membership-filtered querysets and business assignment on the server; clients cannot choose the business foreign key.
 - Configure a strong secret key and `DJANGO_DEBUG=False` before any non-local use. Restrict `DJANGO_ALLOWED_HOSTS` and `FRONTEND_ORIGIN` to the intended hosts.
 - The current UI stores JWT tokens in browser local storage. Do not serve it over plain HTTP outside local development.
-- Customer balances are read-only through the customer API until credit sales/payment workflows are added.
+- Customer balances are read-only through customer endpoints and are maintained by credit sales.
 - Product images currently accept URLs; upload handling is not part of this phase.
-- There is no live payment integration, email/SMS service, external deployment, or real demo data yet.
+- M-Pesa is recorded manually; there is no live payment integration. Email/SMS, external deployment, and real demo data are not yet configured.
 
 ## Presentation workflow (planned)
 

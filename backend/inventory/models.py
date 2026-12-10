@@ -59,7 +59,12 @@ class Product(models.Model):
 class StockMovement(models.Model):
     OPENING = "opening"
     ADJUSTMENT = "adjustment"
-    MOVEMENT_TYPES = [(OPENING, "Opening stock"), (ADJUSTMENT, "Manual adjustment")]
+    SALE = "sale"
+    MOVEMENT_TYPES = [
+        (OPENING, "Opening stock"),
+        (ADJUSTMENT, "Manual adjustment"),
+        (SALE, "Sale"),
+    ]
 
     business = models.ForeignKey(
         Business, on_delete=models.CASCADE, related_name="stock_movements"

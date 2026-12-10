@@ -7,12 +7,14 @@ from accounts.views import CurrentUserView, RegisterView
 from businesses.views import BusinessViewSet
 from customers.views import CustomerViewSet
 from inventory.views import ProductViewSet, StockMovementViewSet
+from sales.views import SaleViewSet
 
 router = DefaultRouter()
 router.register("businesses", BusinessViewSet, basename="business")
 router.register("products", ProductViewSet, basename="product")
 router.register("stock-movements", StockMovementViewSet, basename="stock-movement")
 router.register("customers", CustomerViewSet, basename="customer")
+router.register("sales", SaleViewSet, basename="sale")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
