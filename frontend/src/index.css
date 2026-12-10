@@ -1,0 +1,19 @@
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; min-height: 100vh; background: #f5f7fb; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin-top: 0; }
+.btn-primary { --bs-btn-bg: #315ee8; --bs-btn-border-color: #315ee8; --bs-btn-hover-bg: #264dcc; --bs-btn-hover-border-color: #264dcc; --bs-btn-active-bg: #2346bc; --bs-btn-active-border-color: #2346bc; }
+.form-control:focus { border-color: #92aaf4; box-shadow: 0 0 0 .2rem rgba(49, 94, 232, .12); }
