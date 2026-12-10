@@ -86,6 +86,43 @@ The server calculates sale prices from the current product records; submitted pr
 
 Sale list query parameters include `customer`, `start_date`, `end_date`, and `ordering` (`created_at`, `total_amount`, `payment_status`).
 
+## Expenses
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET/POST | `/expenses/` | List or record business expenses |
+| GET/PATCH/PUT/DELETE | `/expenses/{id}/` | Read, update, or delete an expense |
+| GET | `/expenses/summary/` | Summarize expense totals and categories |
+
+Expense fields include `title`, `description`, `category`, `amount`, `payment_method`, and `date`. The server assigns the business and recorded-by user. Categories are `rent`, `salaries`, `transport`, `electricity`, `water`, `internet`, `stock_purchases`, `maintenance`, and `other`. Payment methods are `cash`, `mpesa_manual`, `bank_transfer`, and `other`; M-Pesa is recorded manually with no Daraja integration. List and summary endpoints accept `search`, `start_date`, and `end_date` (`YYYY-MM-DD`).
+
+## Suppliers and purchases
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET/POST | `/suppliers/` | List or register suppliers |
+| GET/PATCH/PUT/DELETE | `/suppliers/{id}/` | Read or update a supplier profile |
+| GET/POST | `/purchases/` | List purchase history or record a stock purchase |
+| GET | `/purchases/{id}/` | Read a purchase and its item snapshots |
+
+Supplier profiles include contact details and a read-only outstanding balance. Purchase requests include `supplier_id`, `items` (`product_id`, `quantity`, and `unit_cost`), `amount_paid`, `payment_method`, and `date`. The server recalculates totals, locks the supplier and products in a transaction, increases stock, records supplier-purchase stock-ledger movements, updates the product's latest buying price, and increases the supplier balance by the unpaid amount. Purchases are immutable records; purchase list filtering accepts `supplier`, `start_date`, and `end_date`.
+
+## Dashboard
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/dashboard/` | Return authenticated-business financial, inventory, and sales summaries |
+
+Dashboard figures and chart series are aggregated from that business's records. Revenue uses total sale value; payment receipts are reported separately; basic net profit is revenue minus recorded expenses; receivables sum customer balances. Daily, weekly, and monthly sales performance and recent trends are returned alongside inventory alerts, product sales, and payment-method summaries.
+
+## Financial reports
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/reports/` | Return date-filtered sales, payment, expense, profit/loss, and product summaries |
+
+Optional `start_date` and `end_date` use `YYYY-MM-DD`; invalid or reversed ranges return `400`. Revenue is the full value of sales in the selected range, while payments received report actual collected amounts. Expenses are recorded expenses in the range. Outstanding customer balances are the current business-wide balance and are not restricted by the selected dates. Basic net profit is revenue minus expenses; it is not a full accounting profit calculation. PDF/Excel exports are deferred.
+
 ## Business isolation
 
 Products, stock movements, and customers are filtered to businesses of the authenticated user. Business identifiers are never accepted from the client when creating these records. Requests for another business's object return not found rather than exposing the record.

@@ -1,21 +1,26 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  ArrowDownToLine,
   Boxes,
   Building2,
+  BarChart3,
   ChevronDown,
   CircleUserRound,
   CircleDollarSign,
   LayoutDashboard,
   LogOut,
-  PackagePlus,
   Plus,
+  Receipt,
   Search,
   ShoppingBag,
+  Truck,
   UsersRound,
 } from 'lucide-react'
 import { apiRequest } from './services/api'
 import SalesPage from './components/SalesPage'
+import ExpensesPage from './components/ExpensesPage'
+import SuppliersPage from './components/SuppliersPage'
+import DashboardPage from './components/DashboardPage'
+import ReportsPage from './components/ReportsPage'
 import './App.css'
 
 function messageFrom(error) {
@@ -323,6 +328,9 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
   const nav = [
     { name: 'Overview', icon: LayoutDashboard },
     { name: 'Sales', icon: CircleDollarSign },
+    { name: 'Expenses', icon: Receipt },
+    { name: 'Suppliers', icon: Truck },
+    { name: 'Reports', icon: BarChart3 },
     { name: 'Inventory', icon: ShoppingBag },
     { name: 'Customers', icon: UsersRound },
     { name: 'Business profile', icon: Building2 },
@@ -397,6 +405,21 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
                 <Plus size={17} /> New sale
               </button>
             )}
+            {activePage === 'Expenses' && (
+              <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-expense'))}>
+                <Plus size={17} /> Add expense
+              </button>
+            )}
+            {activePage === 'Suppliers' && (
+              <>
+                <button className="btn btn-outline-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-purchase'))}>
+                  <Plus size={17} /> Record purchase
+                </button>
+                <button className="btn btn-primary" onClick={() => window.dispatchEvent(new Event('smartbiz:add-supplier'))}>
+                  <Plus size={17} /> Add supplier
+                </button>
+              </>
+            )}
           </div>
           {(error || notice) && (
             <div className={`alert ${error ? 'alert-danger' : 'alert-success'} py-2`} role="status">
@@ -404,18 +427,33 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
             </div>
           )}
           {activePage === 'Overview' && (
-            <Overview
-              products={products}
-              customers={customers}
-              loading={loading}
+            <DashboardPage
               onNavigate={setActivePage}
+              onError={setError}
             />
+          )}
+          {activePage === 'Reports' && (
+            <ReportsPage onError={setError} />
           )}
           {activePage === 'Sales' && (
             <SalesPage
               products={products}
               customers={customers}
               loadingData={loading}
+              onRefreshData={refreshBusinessData}
+              onFlash={flash}
+              onError={setError}
+            />
+          )}
+          {activePage === 'Expenses' && (
+            <ExpensesPage
+              onFlash={flash}
+              onError={setError}
+            />
+          )}
+          {activePage === 'Suppliers' && (
+            <SuppliersPage
+              products={products}
               onRefreshData={refreshBusinessData}
               onFlash={flash}
               onError={setError}
@@ -455,62 +493,6 @@ function Workspace({ business, onLogout, onBusinessUpdated, user }) {
         </div>
       </main>
     </div>
-  )
-}
-
-function Overview({ products, customers, loading, onNavigate }) {
-  const lowStock = products.filter((product) => product.stock_status === 'low_stock').length
-  const outOfStock = products.filter((product) => product.stock_status === 'out_of_stock').length
-  const inventoryValue = products.reduce((sum, product) => sum + Number(product.inventory_value), 0)
-  const metrics = [
-    { label: 'Products', value: products.length, note: 'In your inventory', icon: ShoppingBag },
-    { label: 'Stock on hand', value: products.reduce((sum, item) => sum + item.quantity, 0), note: `${lowStock} low · ${outOfStock} out of stock`, icon: Boxes },
-    { label: 'Customers', value: customers.length, note: 'Registered customers', icon: UsersRound },
-    { label: 'Inventory value', value: money(inventoryValue), note: 'At recorded buying prices', icon: ArrowDownToLine },
-  ]
-  return (
-    <>
-      <div className="metric-grid">
-        {metrics.map(({ label, value, note, icon: Icon }) => (
-          <article className="metric-card" key={label}>
-            <div className="metric-top"><span>{label}</span><div className="metric-icon"><Icon size={18} /></div></div>
-            <strong>{loading ? '—' : value}</strong>
-            <small>{note}</small>
-          </article>
-        ))}
-      </div>
-      <div className="overview-lower">
-        <section className="panel-card quick-panel">
-          <div className="panel-title">
-            <div><h2>Quick actions</h2><p>Keep your records up to date.</p></div>
-          </div>
-          <div className="quick-actions">
-            <button onClick={() => onNavigate('Inventory')}><span><PackagePlus size={19} /></span><strong>Add a product</strong><small>Update your inventory</small></button>
-            <button onClick={() => onNavigate('Customers')}><span><UsersRound size={19} /></span><strong>Register a customer</strong><small>Keep customer details handy</small></button>
-          </div>
-        </section>
-        <section className="panel-card stock-panel">
-          <div className="panel-title">
-            <div><h2>Stock attention</h2><p>Products that may need a restock.</p></div>
-            <button className="text-button" onClick={() => onNavigate('Inventory')}>View inventory</button>
-          </div>
-          {loading ? <div className="empty-state">Loading your inventory…</div> : (
-            <div className="attention-list">
-              {products.filter((item) => item.stock_status !== 'in_stock').slice(0, 4).map((product) => (
-                <div className="attention-row" key={product.id}>
-                  <div className="product-initial">{product.name.slice(0, 1).toUpperCase()}</div>
-                  <div className="attention-name"><strong>{product.name}</strong><span>{product.sku}</span></div>
-                  <span className={`stock-badge ${product.stock_status}`}>{product.quantity === 0 ? 'Out of stock' : `${product.quantity} left`}</span>
-                </div>
-              ))}
-              {products.every((item) => item.stock_status === 'in_stock') && (
-                <div className="empty-state">{products.length ? 'All products are above their minimum stock levels.' : 'Add your first product to start tracking stock.'}</div>
-              )}
-            </div>
-          )}
-        </section>
-      </div>
-    </>
   )
 }
 

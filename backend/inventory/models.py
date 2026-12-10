@@ -60,10 +60,12 @@ class StockMovement(models.Model):
     OPENING = "opening"
     ADJUSTMENT = "adjustment"
     SALE = "sale"
+    PURCHASE = "purchase"
     MOVEMENT_TYPES = [
         (OPENING, "Opening stock"),
         (ADJUSTMENT, "Manual adjustment"),
         (SALE, "Sale"),
+        (PURCHASE, "Supplier purchase"),
     ]
 
     business = models.ForeignKey(
