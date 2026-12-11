@@ -29,7 +29,7 @@ Registration accepts `username`, `email`, `first_name`, `last_name`, and `passwo
 | GET/POST | `/businesses/` | List the caller's businesses / create the first business |
 | GET/PATCH/PUT | `/businesses/{id}/` | Read or update a caller-owned business |
 
-Business fields include `name`, `description`, `industry`, `email`, `phone`, `address`, and `logo`. Each account can create one business in this MVP. The membership relation is already modeled for future multi-user/multi-business support.
+Business fields include `name`, `description`, `industry`, `email`, `phone`, `address`, and `logo`. Each ordinary account can create one business in this MVP. Staff and superuser accounts cannot create business workspaces and should use the configured Django admin panel. The membership relation is already modeled for future multi-user/multi-business support.
 
 ## Inventory
 

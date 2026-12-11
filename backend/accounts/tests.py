@@ -48,3 +48,36 @@ class RegistrationTests(APITestCase):
         user.refresh_from_db()
         self.assertEqual(user.first_name, "Amina")
         self.assertEqual(user.email, "amina@example.com")
+        self.assertFalse(response.data["is_staff"])
+        self.assertFalse(response.data["is_superuser"])
+
+    def test_current_profile_exposes_staff_and_superuser_flags(self):
+        accounts = (
+            (
+                User.objects.create_user(
+                    username="staff-profile",
+                    password="safe-password",
+                    is_staff=True,
+                ),
+                True,
+                False,
+            ),
+            (
+                User.objects.create_superuser(
+                    username="superuser-profile",
+                    email="superuser-profile@example.com",
+                    password="safe-password",
+                ),
+                True,
+                True,
+            ),
+        )
+
+        for account, expected_staff, expected_superuser in accounts:
+            with self.subTest(username=account.username):
+                self.client.force_authenticate(account)
+                response = self.client.get("/api/auth/me/")
+
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.data["is_staff"], expected_staff)
+                self.assertEqual(response.data["is_superuser"], expected_superuser)

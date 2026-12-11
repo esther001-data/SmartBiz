@@ -1,6 +1,8 @@
+import re
+
 from django.conf import settings
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -13,6 +15,7 @@ from inventory.views import ProductViewSet, StockMovementViewSet
 from reports.views import ReportsView
 from sales.views import SaleViewSet
 from suppliers.views import PurchaseViewSet, SupplierViewSet
+from frontend.views import frontend_app
 
 router = DefaultRouter()
 router.register("businesses", BusinessViewSet, basename="business")
@@ -33,4 +36,10 @@ urlpatterns = [
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/auth/me/", CurrentUserView.as_view(), name="current_user"),
     path("api/", include(router.urls)),
+    re_path(
+        rf"^(?!api(?:/|$))(?!static(?:/|$))(?!admin(?:/|$))"
+        rf"(?!{re.escape(settings.ADMIN_URL)}).*$",
+        frontend_app,
+        name="frontend",
+    ),
 ]

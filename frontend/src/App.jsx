@@ -107,6 +107,9 @@ function App() {
     )
   }
   if (!business) {
+    if (user.is_staff || user.is_superuser) {
+      return <AdminAccountNotice onLogout={logout} />
+    }
     return (
       <BusinessSetup
         onCreated={setBusiness}
@@ -122,6 +125,32 @@ function App() {
       onBusinessUpdated={setBusiness}
       user={user}
     />
+  )
+}
+
+function AdminAccountNotice({ onLogout }) {
+  return (
+    <main className="setup-page">
+      <header className="setup-header">
+        <Brand />
+        <button className="btn btn-light btn-sm" onClick={onLogout}>
+          <LogOut size={15} /> Sign out
+        </button>
+      </header>
+      <section className="setup-card" role="status">
+        <div className="setup-icon"><Building2 size={23} /></div>
+        <div className="eyebrow">ADMINISTRATOR ACCESS</div>
+        <h1>Administrator account</h1>
+        <p className="muted">
+          This is an administrator account, not a business workspace account.
+          Please use the SmartBiz admin panel for administrative tasks. This
+          account cannot create a business workspace.
+        </p>
+        <button className="btn btn-primary auth-submit" onClick={onLogout}>
+          <LogOut size={15} /> Sign out
+        </button>
+      </section>
+    </main>
   )
 }
 

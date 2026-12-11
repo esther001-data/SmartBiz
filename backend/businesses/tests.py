@@ -15,6 +15,35 @@ from suppliers.models import Purchase, Supplier
 
 
 class BusinessIsolationTests(APITestCase):
+    def test_staff_and_superusers_cannot_create_businesses(self):
+        accounts = (
+            User.objects.create_user(
+                username="staff-account",
+                password="safe-password",
+                is_staff=True,
+            ),
+            User.objects.create_superuser(
+                username="superuser-account",
+                email="superuser@example.com",
+                password="safe-password",
+            ),
+        )
+
+        for account in accounts:
+            with self.subTest(username=account.username):
+                self.client.force_authenticate(account)
+                response = self.client.post(
+                    "/api/businesses/",
+                    {"name": "Should Not Be Created"},
+                    format="json",
+                )
+
+                self.assertEqual(response.status_code, 403)
+                self.assertIn("administrator panel", str(response.data["detail"]))
+                self.assertFalse(
+                    BusinessMembership.objects.filter(user=account).exists()
+                )
+
     def test_business_and_business_data_are_scoped_to_members(self):
         owner = User.objects.create_user(username="owner", password="safe-password")
         outsider = User.objects.create_user(username="outsider", password="safe-password")
