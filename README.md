@@ -1,242 +1,460 @@
-# SmartBiz
+# PROJECT README
 
-SmartBiz is a business-management application built as an eMobilis individual project. It helps a small business keep track of products, stock, customers, sales, credit, supplier purchases and expenses, with a dashboard and date-filtered reports.
+# SMARTBIZ
 
-The project is a working MVP intended for a local demonstration. It is not deployed, and live M-Pesa/Daraja payments are not connected.
+## AI-Powered Business Management & Financial Intelligence Platform
 
-## Features
+**Project Name:** SmartBiz\
+**Project Type:** Multi-Tenant SaaS Business Management Platform\
+**Category:** Web development,Business Management, Financial Intelligence and Data
+Analytics\
+**Version:** 1.0
+**Development Approach:** Full-stack implementation\
 
-- Account registration, login and JWT authentication.
-- Business profile creation and editing.
-- Administrator accounts are directed to the admin panel and are blocked from creating business workspaces.
-- Business-scoped products, customers, suppliers and expenses.
-- Stock movement history for opening stock, manual adjustments, sales and purchases.
-- Sales with database transactions, row locks and overselling prevention.
-- Customer credit balances updated by successful credit sales.
-- Supplier purchases that increase inventory and track amounts owed.
-- Dashboard with sales, revenue, payments received, expenses, basic net profit, receivables and stock alerts.
-- Date-filtered reports with daily, weekly and monthly sales summaries.
-- Responsive React interface, loading/error feedback and empty states.
-- Fictional Kenyan demo data generator for a dedicated empty demo business.
 
-## Technology
+# PART 1: PROJECT OVERVIEW
 
-| Area | Technology |
-| --- | --- |
-| Frontend | React, Bootstrap 5, Recharts |
-| Backend | Python 3.13, Django 5.2, Django REST Framework |
-| Authentication | JSON Web Tokens (Simple JWT) |
-| Database | MySQL 8 |
-| MySQL driver | PyMySQL |
+SmartBiz is a multi-business management platform designed to help
+businesses streamline daily operations, manage finances, monitor
+performance and make informed decisions using data and artificial
+intelligence.
 
-The frontend communicates with Django through a REST API. Business ownership is enforced on the server, not just hidden in the interface.
+The platform aims to bring essential business operations into one
+centralised system.
 
-## Project layout
+Many businesses currently depend on fragmented tools such as
+spreadsheets, notebooks, standalone applications and manual financial
+calculations.
 
-```text
-SmartBiz/
-├── backend/          Django project, API applications and tests
-├── frontend/         React application
-├── documentation/    API reference
-├── docs/             Project walkthrough PDF
-└── README.md
-```
+SmartBiz aims to solve these problems by providing a central platform
+for:
 
-Useful documentation:
+-   Business management.
+-   Sales management.
+-   Inventory management.
+-   Customer management.
+-   Supplier management.
+-   Expense tracking.
+-   Financial reporting.
+-   Payment tracking.
+-   Business performance monitoring.
+-   Future AI-powered business intelligence.
 
-- [API reference](documentation/API.md)
-- [Code walkthrough PDF](docs/SmartBiz_Code_Walkthrough.pdf)
 
-## Run locally (Windows PowerShell)
+# PART 2: PROBLEM STATEMENT
 
-### Prerequisites
+Small and medium-sized businesses face several operational challenges.
 
-- Python 3.13
-- Node.js and npm
-- MySQL 8 with a database and user created
-- Git
+These include:
 
-The project is configured for a local MySQL database named `smartbiz`. Create the database/user separately if they do not already exist. Never put a database password, Django secret key or other real credential in this README or in Git.
+1.  Fragmented business operations.
+2.  Poor financial visibility.
+3.  Inaccurate inventory records.
+4.  Difficulty monitoring sales.
+5.  Unpaid customer balances.
+6.  Difficult payment reconciliation.
+7.  Manual financial reporting.
+8.  Limited access to business intelligence.
+9.  Inefficient record keeping.
+10. Difficulty monitoring business performance.
 
-### 1. Configure the backend
 
-From the repository root:
 
-```powershell
-py -3.13 -m venv backend\.venv
-backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-Copy-Item backend\.env.example backend\.env
-```
+# PART 3: PROJECT OBJECTIVES
 
-Edit `backend\.env` locally. Set a private `DJANGO_SECRET_KEY` and the MySQL connection values, including `DB_PASSWORD`. Keep this file private and untracked. For local development, set `DJANGO_DEBUG=True`. The admin route uses `admin/` by default only when debug is enabled; set `ADMIN_URL` to a private path if you want to use another route. Production requires `ADMIN_URL`.
+The objectives are to:
 
-Apply database migrations:
+1.  Centralise essential business operations.
+2.  Improve financial record keeping.
+3.  Simplify sales and inventory management.
+4.  Improve customer and supplier management.
+5.  Monitor revenue, expenses and profitability.
+6.  Support digital payment recording.
+7.  Provide useful financial reports.
+8.  Reduce manual processes.
+9.  Support different business industries.
+10. Establish a scalable foundation for future AI integration.
 
-```powershell
-Set-Location backend
-.\.venv\Scripts\python.exe manage.py migrate
-```
 
-Start the backend in this terminal:
+# PART 4: TARGET USERS
 
-```powershell
-.\.venv\Scripts\python.exe manage.py runserver
-```
+SmartBiz is designed to support different types of businesses,
+including:
 
-### 2. Configure and run the frontend
+-   Retail shops.
+-   Supermarkets.
+-   Pharmacies.
+-   Restaurants.
+-   Hotels and hospitality businesses.
+-   Boutiques and fashion retailers.
+-   Wholesale and distribution companies.
+-   Service-based businesses.
+-   Other small and medium-sized enterprises.
 
-Open another PowerShell terminal at the repository root:
 
-```powershell
-Set-Location frontend
-npm.cmd install
-Copy-Item .env.example .env
-npm.cmd run dev
-```
+# PART 5: TECHNOLOGY STACK
 
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`). The default API address is `http://127.0.0.1:8000/api`. If your backend is at another address, change `VITE_API_BASE_URL` in `frontend/.env`.
+Use the following technologies.
 
-Register an account, create a business workspace, then add products and customers.
+  Technology              Responsibility
+  React                   Frontend
+  Django                  Backend
+  Django REST Framework   API development
+  MySQL                   Database
+  Python                  Backend programming
+  JWT                     Authentication
+  Recharts                Data visualisation
+  Safaricom Daraja API    M-Pesa integration
+  Gemini API              Future AI assistant
 
-## Demo data
 
-Use a dedicated demo account. Register it in the application first, then run from `backend`:
+The frontend and backend  communicate through REST APIs.
 
-```powershell
-.\.venv\Scripts\python.exe manage.py seed_demo_data --username your_demo_username
-```
 
-The command creates fictional records for a Kenyan grocery shop: 20 products, 12 customers, 4 suppliers, 21 sales, 14 expenses and 4 purchases across the past week. It refuses to seed a business that already has operational records; it does not overwrite existing data. The seed command has automated test coverage, but has not been run against the private working database.
+# PART 6: APPLICATION ARCHITECTURE
 
-## Tests and checks
+The application have three main layers.
 
-Backend tests use the configured MySQL database by default. Django creates a temporary test database, so the MySQL account needs permission to create and drop test databases.
+## 6.1 Frontend
 
-```powershell
-Set-Location backend
-$env:ADMIN_URL = "smartbiz-test-admin/"
-.\.venv\Scripts\python.exe manage.py test
-```
+React handle:
 
-The custom `ADMIN_URL` also lets the admin-route test confirm that the old `/admin/` path is not mounted. Do not use a production admin path or production data for tests.
+-   User interfaces.
+-   Navigation.
+-   Forms.
+-   Tables.
+-   Dashboard cards.
+-   Charts.
+-   Data visualisation.
+-   API communication.
+-   User interactions.
 
-Run frontend lint and production build:
+## 6.2 Backend
 
-```powershell
-Set-Location frontend
-npm.cmd run lint
-npm.cmd run build
-```
+Django and Django REST Framework handle:
 
-Last verified on the project environment: 26 backend tests passed against MySQL 8.0.46; frontend lint passed; frontend build passed. The build currently reports that its main JavaScript chunk is larger than 500 kB (about 776 kB before gzip). Build output is in `frontend/dist/`.
+-   Authentication.
+-   Authorisation.
+-   Business logic.
+-   Data validation.
+-   Database operations.
+-   Sales calculations.
+-   Inventory updates.
+-   Financial calculations.
+-   API endpoints.
+-   Business-level data isolation.
 
-## Important implementation notes
+## 6.3 Database
 
-- Sale prices and totals are calculated by the backend from current product records.
-- Sales and supplier purchases run in atomic database transactions. Product rows are locked while stock is checked and changed.
-- A failed sale does not leave a partial sale, stock reduction or ledger entry.
-- `cash`, `mpesa_manual` and `credit` are the available sales payment methods. M-Pesa is recorded manually; no Daraja request is sent.
-- Dashboard and report revenue is total sales value. Payments received are displayed separately.
-- “Basic net profit” is a simplified estimate: sales revenue minus recorded expenses. It is not full accounting profit and does not subtract cost of goods sold, taxes or other accounting adjustments.
-- Customer and supplier balances are maintained by business transactions and are read-only through their profile APIs.
-- The React app currently stores JWT tokens in browser local storage. Use HTTPS for any deployed environment.
+MySQL stores:
 
-## Known gaps
+-   Users.
+-   Businesses.
+-   Products.
+-   Customers.
+-   Suppliers.
+-   Sales.
+-   Sale items.
+-   Expenses.
+-   Payments.
+-   Business settings.
 
-- No live deployment or hosting provider has been selected.
-- Production hosting compatibility, including PyMySQL compatibility on a deployment host, has not been verified.
-- No live Daraja/M-Pesa integration; it is a possible future phase.
-- PDF/Excel report exports, email/SMS, product image uploads and AI features are not implemented.
-- The current account flow supports one business per user, though the membership model supports a future multi-user relationship.
-- The frontend build has a large-chunk warning noted above.
 
-## Render + TiDB Cloud deployment preparation
+# PART 7: VERSION 1.0 --- CORE FUNCTIONALITY
 
-Deployment is not performed by this repository setup. No Render or TiDB Cloud account or database has been created. The following instructions are for a later, user-approved deployment.
+## MODULE 1: USER AUTHENTICATION
 
-### Render service configuration
+Implementation:
 
-Create a **Python web service** from the repository root only after you approve hosting. Use:
+-   User registration.
+-   Login.
+-   Logout.
+-   user authentication.
+-   Password hashing.
+-   Protected routes.
+-   Authentication persistence.
+-   User profile management.
 
-| Render setting | Value |
-| --- | --- |
-| Runtime | Python |
-| Python version | Read from root `.python-version` (3.13) |
-| Build command | `bash build.sh` |
-| Start command | `cd backend && python -m gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-1} --access-logfile -` |
-| Health check path | `/` |
-| Plan | Free, if you accept the limitations below |
 
-Set these variables in the Render service's environment:
+## MODULE 2: BUSINESS REGISTRATION AND MANAGEMENT
 
-| Variable | Value to enter |
-| --- | --- |
-| `DJANGO_SECRET_KEY` | Generate a long random secret in Render; never reuse this example value. |
-| `DJANGO_DEBUG` | `False` |
-| `DJANGO_ALLOWED_HOSTS` | The Render hostname only, e.g. `your-service.onrender.com` (no scheme). |
-| `CSRF_TRUSTED_ORIGINS` | `https://your-service.onrender.com` |
-| `CORS_ALLOWED_ORIGINS` | `https://your-service.onrender.com`; same-origin hosting does not require CORS, but this variable is available if a separate frontend is added. |
-| `ADMIN_URL` | A private, hard-to-guess path you choose, ending in `/`. Do not reuse the placeholder. |
-| `DB_NAME` | Database name shown in TiDB's connection details. |
-| `DB_USER` | TiDB username, including its generated instance prefix. |
-| `DB_PASSWORD` | TiDB database password, entered only in Render's environment settings. |
-| `DB_HOST` | TiDB host shown in its connection details, without protocol. |
-| `DB_PORT` | TiDB connection port (typically `4000`; use the value TiDB provides). |
-| `DB_SSL` | `True` |
-| `DB_SSL_CA` | Optional path to a trusted CA bundle. Leave empty to use the Render runtime's system CA roots, or set a mounted CA bundle path if required. |
+After registration, users should be able to create a business profile.
 
-Do **not** set `VITE_API_BASE_URL` for this combined deployment: production React defaults to same-origin `/api`. In local development, the default remains `http://127.0.0.1:8000/api`.
+Business information should include:
 
-The build script installs the backend dependencies, downloads and checksum-verifies Node.js 26.15.0 if it is not already cached, runs `npm ci` and the Vite production build, then runs Django `collectstatic` and `migrate`. The application starts with Gunicorn. WhiteNoise serves collected static assets, while Django serves the React `index.html` for client-side page routes. `/api/`, `/static/`, and admin URLs are excluded from the React fallback.
+-   Business name.
+-   Business description.
+-   Industry.
+-   Business email.
+-   Phone number.
+-   Physical address.
+-   Logo.
+-   Date registered.
 
-### TiDB Cloud Starter checklist (when you create it)
 
-- [ ] Choose **MySQL-compatible TiDB Cloud Starter**, not the PostgreSQL-compatible option.
-- [ ] Enable the public endpoint if using a Render Free web service; use the connection settings shown by TiDB.
-- [ ] Configure TiDB's IP access rules using the [regional outbound IP ranges](https://render.com/docs/outbound-ip-addresses) shown for the Render service in its dashboard. These ranges are shared by services in that region and the service might use any listed address; Render offers dedicated outbound IPs as a separate option if you later require exclusive static IPs.
-- [ ] Copy the database name, host, port, generated username (including its prefix), and password directly into the environment variables above. Never send credentials in chat.
-- [ ] Keep TLS enabled. TiDB Cloud Starter requires TLS for public connections; SmartBiz uses PyMySQL with certificate-chain and hostname verification.
-- [ ] TiDB Cloud Starter's current MySQL-compatible free allowance is documented as 5 GiB row storage, 5 GiB columnar storage and 50 million request units per eligible instance per month, for up to five eligible instances in an organization. Usage beyond the allowance may require a spending limit and can be subject to throttling or connection restrictions; check the current TiDB pricing before creating anything.
+## MODULE 3: DASHBOARD
 
-### Render Free limitations to consider
+The dashboard display:
 
-Render's current free web-service documentation lists 512 MB RAM and 0.1 CPU, spin-down after 15 minutes without inbound traffic (the next request can wait about a minute for spin-up), ephemeral local storage, and 750 free instance hours per workspace per month. The Hobby workspace includes 500 build-pipeline minutes per month. Render also notes that unusually high service-initiated internet traffic, including external database access, can result in suspension. This is suitable for a demonstration, not a production availability promise. Check [Render Free services](https://render.com/docs/free) and [current pricing](https://render.com/pricing) before approval.
+### Financial overview
 
-### SSL sales-concurrency check against TiDB
+-   Total revenue.
+-   Total expenses.
+-   Basic net profit.
+-   Outstanding customer balances.
+-   Total sales.
 
-The optional script `backend/scripts/check_tidb_sales_ssl.py` first verifies the active PyMySQL connection is TLS-encrypted with certificate verification and hostname checking. It then creates a uniquely named temporary business/product, verifies an oversell is rejected without writes, races two concurrent sales against limited stock, checks that only one sale succeeds and the ledger/quantity agree, and deletes only its own temporary business and user.
+### Inventory overview
 
-After you create/configure TiDB and place its connection details only in `backend\.env`:
+-   Total products.
+-   Total stock quantity.
+-   Low-stock products.
+-   Out-of-stock products.
+-   Inventory value.
 
-1. Set `DJANGO_DEBUG=False`, a non-empty `DJANGO_ALLOWED_HOSTS`, `ADMIN_URL`, `DB_SSL=True`, and the TiDB `DB_*` values. If the system trust store is not sufficient, set `DB_SSL_CA` to the local path of the TiDB-trusted CA bundle.
-2. From PowerShell, run migrations against that TiDB database:
+### Sales overview
 
-   ```powershell
-   Set-Location C:\Users\Public\SmartBiz\backend
-   .\.venv\Scripts\python.exe manage.py migrate
-   ```
+-   Recent sales.
+-   Sales performance.
+-   Daily sales.
+-   Weekly sales.
+-   Monthly sales.
 
-3. Explicitly enable the data-writing integration check for this command only, then run it:
+### Visualisations
 
-   ```powershell
-   $env:RUN_TIDB_SALES_CHECK = "yes"
-   .\.venv\Scripts\python.exe scripts\check_tidb_sales_ssl.py
-   Remove-Item Env:\RUN_TIDB_SALES_CHECK
-   ```
+-   Sales trends.
+-   Revenue trends.
+-   Expense trends.
+-   Sales by product.
+-   Payment method distribution.
 
-4. Expect a `PASS` line confirming verified TLS, rejected oversell, one successful/one rejected simultaneous sale, and consistent stock/ledger. The script does not use Django's test database; it creates and removes only its own uniquely identified temporary records in the configured database.
 
-This remote TiDB-specific script has **not** been run because no TiDB cluster or connection details have been provided. Local MySQL tests do not prove compatibility with TiDB Cloud.
+## MODULE 4: INVENTORY MANAGEMENT
 
-### Official platform references
+Product information:
 
-- [Render Django deployment guide](https://render.com/docs/deploy-django)
-- [Render web services and port binding](https://render.com/docs/web-services)
-- [Render Python version configuration](https://render.com/docs/python-version)
-- [TiDB Starter connection instructions](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster-serverless/)
-- [TiDB Starter TLS requirements](https://docs.pingcap.com/tidbcloud/secure-connections-to-serverless-clusters/)
-- [TiDB Starter plan and free quota](https://docs.pingcap.com/tidbcloud/select-cluster-tier/)
+-   Product name.
+-   Product code/SKU.
+-   Description.
+-   Category.
+-   Buying price.
+-   Selling price.
+-   Available quantity.
+-   Minimum stock level.
+-   Product image.
+-   Date created.
 
-## License
+Product Functionality:
 
-No license has been specified yet. Do not assume this project is available for reuse or redistribution without the author's permission.
+-   Add products.
+-   Edit products.
+-   View products.
+-   Delete products.
+-   Search products.
+-   Filter products by category.
+-   Monitor stock levels.
+-   Identify low-stock products.
+-   Identify out-of-stock products.
+-   Calculate inventory value.
+
+
+## MODULE 5: CUSTOMER MANAGEMENT
+
+
+-   Customer registration.
+-   Customer profiles.
+-   Customer contact information.
+-   Customer transaction history.
+-   Total purchases.
+-   Outstanding balances.
+-   Customer statements.
+
+Customer information include:
+
+-   Full name.
+-   Phone number.
+-   Email.
+-   Address.
+-   Date registered.
+
+
+## MODULE 6: SALES MANAGEMENT
+
+The user should be able to:
+
+1.  Start a new sale.
+2.  Select a customer or walk-in customer.
+3.  Search for products.
+4.  Add multiple products.
+5.  Specify quantities.
+6.  Calculate subtotals.
+7.  Calculate the final total.
+8.  Select a payment method.
+9.  Record the payment.
+10. Save the transaction.
+11. View the sales receipt.
+12. View sales history.
+
+
+### Sales requirements Implementations:
+
+When a sale is completed:
+
+-   A sale record is created.
+-   The associated sale items are included.
+-   Inventory quantities are updated.
+-   Record payment information.
+
+
+## MODULE 7: EXPENSE MANAGEMENT
+
+Implementations:
+
+-   Record expenses.
+-   Edit expenses.
+-   View expenses.
+-   Delete expenses where appropriate.
+-   Categorise expenses.
+-   Search expenses.
+-   Filter expenses by date.
+-   Generate expense summaries.
+
+Expense information:
+
+-   Expense title.
+-   Description.
+-   Category.
+-   Amount.
+-   Payment method.
+-   Date.
+-   Recorded by.
+
+Suggested expense categories:
+
+-   Rent.
+-   Salaries.
+-   Transport.
+-   Electricity.
+-   Water.
+-   Internet.
+-   Stock purchases.
+-   Maintenance.
+-   Other expenses.
+
+## MODULE 8: SUPPLIER MANAGEMENT
+
+Implementation:
+
+-   Supplier registration.
+-   Supplier profiles.
+-   Supplier contact details.
+-   Purchase records.
+-   Supplier balances.
+-   Supplier transaction history.
+
+
+## MODULE 9: FINANCIAL REPORTING
+
+Includes:
+
+-   Daily sales reports.
+-   Weekly sales reports.
+-   Monthly sales reports.
+-   Revenue summaries.
+-   Expense summaries.
+-   Basic profit and loss summaries.
+-   Outstanding customer balances.
+-   Payment summaries.
+-   Product sales summaries.
+
+### Financial calculation rules
+
+For the initial MVP:
+
+Revenue = Total completed sales value.
+
+Expenses = Total recorded business expenses.
+
+Basic Net Profit = Revenue - Expenses.
+
+Outstanding customer balance = Total credit owed by customers.
+
+
+
+# PART 8: SECURITY REQUIREMENTS
+
+Implementation:
+
+-   Secure authentication.
+-   Password hashing.
+-   JWT token management.
+-   API permissions.
+-   Business-level data isolation.
+-   Input validation.
+-   Protection against unauthorised access.
+-   Environment variables for secrets.
+-   Secure CORS configuration.
+-   Database constraints.
+-   Transaction integrity.
+
+
+# PART 9: FUTURE ENHANCEMENTS
+
+These features are part of the long-term SmartBiz vision.
+
+## 9.1 M-Pesa Integration
+
+Integrate Safaricom Daraja API.
+
+Planned functionality:
+
+-   STK Push.
+-   Payment callbacks.
+-   Transaction tracking.
+-   Automatic payment status updates.
+-   Payment reconciliation.
+-   Digital receipts.
+
+
+## 9.2 AI-Powered Business Assistant
+
+Integrate Gemini API in a future version.
+
+The AI assistant should eventually help business owners:
+
+-   Understand business performance.
+-   Analyse sales trends.
+-   Identify slow-moving products.
+-   Identify frequently purchased products.
+-   Analyse expenses.
+-   Provide business recommendations.
+-   Answer questions about business records.
+
+The AI should only access data the authenticated user is authorised to
+see.
+
+## 9.3 Advanced Industry Modules
+
+Future modules may include:
+
+Retail: - Point of Sale. - Advanced inventory. - Barcode scanning.
+
+Restaurants: - Menu management. - Table management. - Order
+management. - Kitchen order tracking.
+
+Pharmacies: - Medicine inventory. - Batch tracking. - Expiry-date
+monitoring.
+
+Service businesses: - Service catalogue. - Booking management. -
+Invoicing.
+
+## 9.4 Additional Future Features
+
+-   Multi-branch management.
+-   Advanced accounting.
+-   Payroll.
+-   Employee attendance.
+-   Subscription management.
+-   Email and SMS notifications.
+-   Predictive sales analytics.
+-   Advanced business intelligence.
